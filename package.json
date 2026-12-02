@@ -4,7 +4,9 @@
   "type": "module.cjs",
   "dependencies": {
     "@cap-js-community/odata-v2-adapter": "^1.16.2",
-    "@sap/cds": "^10"
+    "@cap-js/hana": "^3",
+    "@sap/cds": "^10",
+    "@sap/xssec": "^4"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^3",
@@ -24,5 +26,13 @@
   "private": true,
   "workspaces": [
     "app/*"
-  ]
+  ],
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa",
+        "db": "hana"
+      }
+    }
+  }
 }

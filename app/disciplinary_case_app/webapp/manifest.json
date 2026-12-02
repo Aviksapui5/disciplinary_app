@@ -17,7 +17,7 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/employee/",
+        "uri": "/disciplinaryapi/",
         "type": "OData",
         "settings": {
           "annotations": [],
@@ -25,7 +25,7 @@
         }
       },
       "EmployeeV2Service": {
-        "uri": "/odata/v2/employee/",
+        "uri": "/odata/v2/disciplinaryapi/",
         "type": "OData",
         "settings": {
             "annotations": [],

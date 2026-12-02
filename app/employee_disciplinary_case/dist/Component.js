@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","com/emp/discip/employeedisciplinarycase/model/models"],(e,i)=>{"use strict";return e.extend("com.emp.discip.employeedisciplinarycase.Component",{metadata:{manifest:"json",interfaces:["sap.ui.core.IAsyncContentCreation"]},init(){e.prototype.init.apply(this,arguments);this.setModel(i.createDeviceModel(),"device");this.getRouter().initialize()}})});
+//# sourceMappingURL=Component.js.map

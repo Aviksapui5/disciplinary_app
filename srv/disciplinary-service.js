@@ -6,61 +6,61 @@ class DisciplinaryAPIService extends cds.ApplicationService {
 
     async init() {
 
-        const { Cases } = this.entities;
+        // const { Cases } = this.entities;
 
-        const { CaseNumberCounter } = cds.entities('disciplinary.db');
+        // const { CaseNumberCounter } = cds.entities('disciplinary.db');
 
-        // Generate Case ID before inserting a new Case
-        this.before('CREATE', Cases, async (req) => {
+        // // Generate Case ID before inserting a new Case
+        // this.before('CREATE', Cases, async (req) => {
 
-            const tx = cds.tx(req);
+        //     const tx = cds.tx(req);
 
-            // Increment the counter
-            const result = await tx.run(
-                UPDATE(CaseNumberCounter)
-                    .set({
-                        lastNumber: { '+=': 1 }
-                    })
-                    .where({
-                        counterName: 'CASE'
-                    })
-            );
+        //     // Increment the counter
+        //     const result = await tx.run(
+        //         UPDATE(CaseNumberCounter)
+        //             .set({
+        //                 lastNumber: { '+=': 1 }
+        //             })
+        //             .where({
+        //                 counterName: 'CASE'
+        //             })
+        //     );
 
-            // Check whether the counter exists
-            if (!result) {
-                return req.reject(
-                    500,
-                    'Case number counter is not initialized.'
-                );
-            }
+        //     // Check whether the counter exists
+        //     if (!result) {
+        //         return req.reject(
+        //             500,
+        //             'Case number counter is not initialized.'
+        //         );
+        //     }
 
-            // Fetch the updated counter value
-            const counter = await tx.run(
-                SELECT.one
-                    .from(CaseNumberCounter)
-                    .columns('lastNumber')
-                    .where({
-                        counterName: 'CASE'
-                    })
-            );
+        //     // Fetch the updated counter value
+        //     const counter = await tx.run(
+        //         SELECT.one
+        //             .from(CaseNumberCounter)
+        //             .columns('lastNumber')
+        //             .where({
+        //                 counterName: 'CASE'
+        //             })
+        //     );
 
-            if (!counter) {
-                return req.reject(
-                    500,
-                    'Unable to retrieve the Case number counter.'
-                );
-            }
+        //     if (!counter) {
+        //         return req.reject(
+        //             500,
+        //             'Unable to retrieve the Case number counter.'
+        //         );
+        //     }
 
-            // Generate the Case ID
-            const nextNumber = Number(counter.lastNumber);
+        //     // Generate the Case ID
+        //     const nextNumber = Number(counter.lastNumber);
 
-            req.data.caseID = `CASE${String(nextNumber).padStart(3, '0')}`;
+        //     req.data.caseID = `CASE${String(nextNumber).padStart(3, '0')}`;
 
-            console.log(
-                `[Disciplinary] Generated Case ID: ${req.data.caseID}`
-            );
+        //     console.log(
+        //         `[Disciplinary] Generated Case ID: ${req.data.caseID}`
+        //     );
 
-        });
+        // });
 
         return super.init();
     }
