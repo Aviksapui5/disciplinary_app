@@ -59,53 +59,53 @@
                         </OverflowToolbar>
                     </smartTable:customToolbar>
 
- <!-- Grid table with two custom columns -->
-    <ui:Table>
-        <ui:columns>
+                <!-- Grid table with two custom columns -->
+                    <ui:Table>
+                        <ui:columns>
 
-            <!-- Case ID as hyperlink -->
-            <ui:Column
-                id="colCaseID"
-                width="10rem"
-                sortProperty="caseID"
-                filterProperty="caseID">
-                <ui:customData>
-                    <core:CustomData key="p13nData"
-                        value='\{"columnKey":"caseID","leadingProperty":"caseID","sortProperty":"caseID","filterProperty":"caseID"}'/>
-                </ui:customData>
-                <Label text="{i18n>caseID}"/>
-                <ui:template>
-                    <Link text="{caseID}" press=".onCaseIDPress"/>
-                </ui:template>
-            </ui:Column>
+                            <!-- Case ID as hyperlink -->
+                            <ui:Column
+                                id="colCaseID"
+                                width="10rem"
+                                sortProperty="caseID"
+                                filterProperty="caseID">
+                                <ui:customData>
+                                    <core:CustomData key="p13nData"
+                                        value='\{"columnKey":"caseID","leadingProperty":"caseID","sortProperty":"caseID","filterProperty":"caseID"}'/>
+                                </ui:customData>
+                                <Label text="{i18n>caseID}"/>
+                                <ui:template>
+                                    <Link text="{caseID}" press=".onCaseIDPress"/>
+                                </ui:template>
+                            </ui:Column>
 
-             <!-- Case Status with colour and icon -->
-            <ui:Column
-                id="colStatus"
-                width="14rem"
-                sortProperty="status_statusCode"
-                filterProperty="status_statusCode">
-                <ui:customData>
-                    <core:CustomData key="p13nData"
-                        value='\{"columnKey":"status_statusCode","leadingProperty":"status_statusCode","sortProperty":"status_statusCode","filterProperty":"status_statusCode"}'/>
-                </ui:customData>
-                <Label text="{i18n>caseStatus}"/>
-                <ui:template>
-                    <ObjectStatus
-                        text="{path: 'status_statusCode', formatter: '.formatter.statusText'}"
-                        state="{path: 'status_statusCode', formatter: '.formatter.statusState'}"
-                        icon="{path: 'status_statusCode', formatter: '.formatter.statusIcon'}"
-                        inverted="true"/>
-                </ui:template>
-            </ui:Column>
-
-
-          
+                            <!-- Case Status with colour and icon -->
+                            <ui:Column
+                                id="colStatus"
+                                width="14rem"
+                                sortProperty="status_statusCode"
+                                filterProperty="status_statusCode">
+                                <ui:customData>
+                                    <core:CustomData key="p13nData"
+                                        value='\{"columnKey":"status_statusCode","leadingProperty":"status_statusCode","sortProperty":"status_statusCode","filterProperty":"status_statusCode"}'/>
+                                </ui:customData>
+                                <Label text="{i18n>caseStatus}"/>
+                                <ui:template>
+                                    <ObjectStatus
+                                        text="{path: 'status_statusCode', formatter: '.formatter.statusText'}"
+                                        state="{path: 'status_statusCode', formatter: '.formatter.statusState'}"
+                                        icon="{path: 'status_statusCode', formatter: '.formatter.statusIcon'}"
+                                        inverted="true"/>
+                                </ui:template>
+                            </ui:Column>
 
 
-           
-        </ui:columns>
-    </ui:Table>
+                        
+
+
+                        
+                        </ui:columns>
+                    </ui:Table>
 
                 </smartTable:SmartTable>
 

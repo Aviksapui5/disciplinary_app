@@ -1,0 +1,74 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified">
+
+    <Dialog
+        id="uploadDialog"
+        title="Upload Document"
+        contentWidth="28rem"
+        afterClose=".onUploadDialogAfterClose">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- DOCUMENT TYPE DROPDOWN -->
+                <Label text="Document type" required="true" labelFor="docTypeSelect"/>
+                <Select
+                    id="docTypeSelect"
+                    width="100%"
+                    forceSelection="false"
+                    selectedKey="{docTypes>/selectedType}"
+                    items="{docTypes>/documentTypes}"
+                    change=".onDocTypeChange">
+                    <core:Item key="{docTypes>key}" text="{docTypes>text}"/>
+                </Select>
+
+                <!-- ONLY WHEN "OTHER" IS SELECTED -->
+                <VBox
+                    visible="{= ${docTypes>/selectedType} === 'OTHER' }"
+                    class="sapUiSmallMarginTop">
+                    <Label text="Specify document type" required="true" labelFor="docNameInput"/>
+                    <Input
+                        id="docNameInput"
+                        width="100%"
+                        maxLength="100"
+                        value="{docTypes>/customName}"
+                        valueLiveUpdate="true"
+                        placeholder="Enter document type"
+                        liveChange=".onDocNameLiveChange"/>
+                </VBox>
+
+                <Label
+                    text="Upload document"
+                    required="true"
+                    class="sapUiSmallMarginTop"/>
+                <u:FileUploader
+                    id="docFileUploader"
+                    width="100%"
+                    name="myFileUpload"
+                    placeholder="Choose a file"
+                    uploadOnChange="false"
+                    multiple="false"
+                    fileType="pdf,doc,docx,xls,xlsx,csv,ppt,pptx,txt,rtf,jpg,jpeg,png,gif,bmp,eml,msg,mp4,mov,avi,wmv,mkv,webm,mp3,wav,m4a"
+                    maximumFileSize="10"
+                    sameFilenameAllowed="true"
+                    change=".onUploadFileChange"
+                    typeMissmatch=".onTypeMissmatch"
+                    fileSizeExceed=".onFileSizeExceed"/>
+
+                <Text
+                    text="Allowed: documents (PDF, Word, Excel, PowerPoint, CSV, TXT), images, emails (EML, MSG), videos (MP4, MOV, AVI, WMV, MKV, WEBM) and audio (MP3, WAV, M4A). Max 10 MB per file, up to 5 files."
+                    wrapping="true"
+                    class="sapUiTinyMarginTop"/>
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button text="Add" type="Emphasized" press=".onUploadAdd"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onUploadCancel"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

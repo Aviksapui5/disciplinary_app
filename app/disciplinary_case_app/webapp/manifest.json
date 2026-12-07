@@ -133,7 +133,7 @@
           },
           {
               "name": "RouteCreateEmployee",
-              "pattern": "createEmployee",
+              "pattern": "createCase",
               "target": [
                   "TargetCreateEmployee"
               ]
