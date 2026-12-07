@@ -1,0 +1,175 @@
+@host = http://localhost:38717
+@base = {{host}}/disciplinaryapi
+
+### 1
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-001",
+  "employeeID": "E1001",
+  "incidentDate": "2026-11-01",
+  "reportedDate": "2026-11-03",
+  "reportedBy": "M2001",
+  "categoryCode": "CONDUCT",
+  "statusCode": "OPEN",
+  "confidentiality": "HIGH",
+  "lockIndicator": false,
+  "duplicateInd": false
+}
+
+### 2
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-002",
+  "employeeID": "E1002",
+  "incidentDate": "2026-11-02",
+  "reportedDate": "2026-11-04",
+  "reportedBy": "M2001",
+  "categoryCode": "ATTENDANCE",
+  "statusCode": "OPEN",
+  "confidentiality": "LOW",
+  "lockIndicator": false,
+  "duplicateInd": false
+}
+
+### 3
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-003",
+  "employeeID": "E1003",
+  "incidentDate": "2026-11-05",
+  "reportedDate": "2026-11-06",
+  "reportedBy": "M2002",
+  "categoryCode": "HARASSMENT",
+  "statusCode": "UNDER_INVESTIGATION",
+  "confidentiality": "HIGH",
+  "lockIndicator": true,
+  "duplicateInd": false
+}
+
+### 4
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-004",
+  "employeeID": "E1004",
+  "incidentDate": "2026-11-07",
+  "reportedDate": "2026-11-10",
+  "reportedBy": "M2003",
+  "categoryCode": "POLICY_VIOLATION",
+  "statusCode": "OPEN",
+  "confidentiality": "MEDIUM",
+  "lockIndicator": false,
+  "duplicateInd": false
+}
+
+### 5
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-005",
+  "employeeID": "E1005",
+  "incidentDate": "2026-11-08",
+  "reportedDate": "2026-11-10",
+  "reportedBy": "M2002",
+  "categoryCode": "SAFETY",
+  "statusCode": "PENDING_APPROVAL",
+  "confidentiality": "MEDIUM",
+  "lockIndicator": false,
+  "duplicateInd": false
+}
+
+### 6
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-006",
+  "employeeID": "E1006",
+  "incidentDate": "2026-11-10",
+  "reportedDate": "2026-11-12",
+  "reportedBy": "M2004",
+  "categoryCode": "CONDUCT",
+  "statusCode": "OPEN",
+  "confidentiality": "LOW",
+  "lockIndicator": false,
+  "duplicateInd": true
+}
+
+### 7
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-007",
+  "employeeID": "E1007",
+  "incidentDate": "2026-11-12",
+  "reportedDate": "2026-11-14",
+  "reportedBy": "M2001",
+  "categoryCode": "FRAUD",
+  "statusCode": "UNDER_INVESTIGATION",
+  "confidentiality": "HIGH",
+  "lockIndicator": true,
+  "duplicateInd": false
+}
+
+### 8
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-008",
+  "employeeID": "E1008",
+  "incidentDate": "2026-11-15",
+  "reportedDate": "2026-11-17",
+  "reportedBy": "M2003",
+  "categoryCode": "ATTENDANCE",
+  "statusCode": "OPEN",
+  "confidentiality": "LOW",
+  "lockIndicator": false,
+  "duplicateInd": false
+}
+
+### 9
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-009",
+  "employeeID": "E1009",
+  "incidentDate": "2026-11-18",
+  "reportedDate": "2026-11-20",
+  "reportedBy": "M2004",
+  "categoryCode": "POLICY_VIOLATION",
+  "statusCode": "OPEN",
+  "confidentiality": "MEDIUM",
+  "lockIndicator": false,
+  "duplicateInd": false
+}
+
+### 10
+POST {{base}}/Cases
+Content-Type: application/json
+
+{
+  "caseNumber": "DC-2026-010",
+  "employeeID": "E1010",
+  "incidentDate": "2026-11-20",
+  "reportedDate": "2026-11-25",
+  "reportedBy": "M2002",
+  "categoryCode": "CONDUCT",
+  "statusCode": "CLOSED",
+  "confidentiality": "HIGH",
+  "lockIndicator": false,
+  "duplicateInd": false
+}
+
+### Read all cases
+GET {{base}}/Cases
