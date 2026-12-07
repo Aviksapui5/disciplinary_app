@@ -1,10 +1,10 @@
 namespace dma.db;
 
-using {cuid, managed} from '@sap/cds/common';
+using {managed} from '@sap/cds/common';
 using {dma.db as employeeTables} from './employee';
 
-entity Cases : cuid, managed {
-    key caseID          : String(36) not null @assert.unique;
+entity Cases : managed {
+    key caseID          : String(36);
         caseNumber      : String(30) not null;
         employeeID      : String(50) not null;
         incidentDate    : Date;
