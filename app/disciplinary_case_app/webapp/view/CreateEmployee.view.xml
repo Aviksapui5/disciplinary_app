@@ -38,39 +38,6 @@
                                             text="Employee"
                                             required="true"
                                             width="5rem"/>
-
-                                        <!-- <Input
-                                            id="employeeInput"
-                                            placeholder="Search by ID Or name"
-                                            showSuggestion="true"
-                                            filterSuggests="false"
-                                            startSuggestion="1"
-                                            showValueHelp="true"
-                                            valueHelpOnly="false"
-                                            valueHelpRequest=".onEmployeeValueHelp"
-                                            suggest=".onEmployeeSuggest"
-                                            suggestionItemSelected=".onEmployeeSuggestionSelected"
-                                            suggestionItems="{master>/employees}"
-                                            value="{= ${case>/employee/employeeID}
-                                                ? ${case>/employee/displayName}
-                                                + ' (' + ${case>/employee/employeeID} + ')'
-                                                : '' }">
-                                             <layoutData>
-                                                    <FlexItemData
-                                                        growFactor="0"
-                                                        shrinkFactor="1"
-                                                        baseSize="28rem"/>
-                                                </layoutData>
-
-
-                                            <suggestionItems>
-                                                <SuggestionItem
-                                                    key="{master>employeeID}"
-                                                    text="{master>displayName}"
-                                                    description="{master>employeeID} | {master>departmentName} | {master>position}"/>
-                                            </suggestionItems>
-
-                                        </Input> -->
                                         <Input
                                             id="employeeInput"
                                             placeholder="Search by ID Or name"
@@ -435,9 +402,14 @@
                                                                     width="75%"
                                                                     forceSelection="false"
                                                                     selectedKey="{case>/categoryID}"
+                                                                    items="{/Allegations}"
                                                                     change=".onCategoryChange">
 
                                                                     <core:Item
+                                                                        key="{categoryID}"
+                                                                        text="{categoryName}"/>
+
+                                                                    <!-- <core:Item
                                                                         key="C01"
                                                                         text="Absenteeism"/>
 
@@ -455,7 +427,7 @@
 
                                                                     <core:Item
                                                                         key="C05"
-                                                                        text="Performance"/>
+                                                                        text="Performance"/> -->
 
                                                                 </Select>
                                                             </form:fields>
@@ -477,6 +449,41 @@
                                                                     placeholder="Enter incident location"/>
                                                             </form:fields>
                                                         </form:FormElement>
+                                                        <form:FormElement>
+                                                            <form:label>
+                                                                <Label
+                                                                    text="Reported By"
+                                                                    required="true"/>
+                                                            </form:label>
+
+                                                           <form:fields>
+                                                                <Select
+                                                                    id="ReportedBy"
+                                                                    width="75%"
+                                                                    forceSelection="false"
+                                                                    change="">
+
+                                                                    
+
+                                                                    <core:Item
+                                                                        key="C01"
+                                                                        text="Manager"/>
+
+                                                                    <core:Item
+                                                                        key="C02"
+                                                                        text="HR"/>
+
+                                                                    <core:Item
+                                                                        key="C03"
+                                                                        text="Line Manager"/>
+
+                                                                    <core:Item
+                                                                        key="C05"
+                                                                        text="Supervisor"/> 
+
+                                                                </Select>
+                                                            </form:fields>
+                                                        </form:FormElement>
 
                                                     </form:formElements>
 
@@ -492,7 +499,7 @@
                                                         <form:FormElement>
                                                             <form:label>
                                                                 <Label
-                                                                    text="Incident date"
+                                                                    text="Date of Incident"
                                                                     required="true"
                                                                     labelFor="incidentDate"/>
                                                             </form:label>
@@ -544,7 +551,7 @@
                                         class="sapUiLargeMarginBegin">
 
                                         <Label
-                                            text="Case description:"
+                                            text="Allegation description:"
                                             required="true"
                                             labelFor="caseDescription"/>
 
@@ -558,27 +565,99 @@
                                             showExceededText="true"
                                             value="{case>/caseDescription}"
                                             placeholder="Describe the incident in detail"/>
-
-                                            <Label text="Supporting document:" labelFor="uploadSet"/>                                    
-                                                <u:FileUploader
-                                                    id="fileUploader"
-                                                    name="myFileUpload"
-                                                    width="74%"
-                                                    placeholder="Choose documents"
-                                                    buttonText="Browse"
-                                                    tooltip="Select documents to attach"
-                                                    multiple="true"
-                                                    uploadOnChange="false"
-                                                    fileType="pdf,doc,docx,xls,xlsx,jpg,jpeg,png,txt"
-                                                    maximumFileSize="10"
-                                                    sameFilenameAllowed="true"
-                                                    change=".onFileChange"
-                                                    typeMissmatch=".onTypeMissmatch"
-                                                    fileSizeExceed=".onFileSizeExceed"/>
-
                                     </VBox>
 
                                 </VBox>
+                            </content>
+
+                        </Panel>
+                         <!-- ================================= -->
+                        <!-- STEP 2 : Supporting Documents             -->
+                        <!-- ================================= -->
+                        <Panel
+                            id="supportDocumentsPanel"
+                            headerText="Supporting Documents"
+                            class="sapUiSmallMarginBottom">
+
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                 <!-- SUPPORTING DOCUMENTS -->
+                                    <VBox>
+                                        <Table
+                                            id="documentsTable"
+                                            items="{case>/documents}"
+                                            noDataText="No documents uploaded yet. Use Upload to add supporting documents.">
+
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <Title text="{= 'Documents (' + ${case>/documents}.length + ')' }" level="H5"/>
+                                                    <ToolbarSpacer/>
+                                                    <SearchField
+                                                        width="14rem"
+                                                        placeholder="Search"
+                                                        liveChange=".onDocumentSearch"
+                                                        search=".onDocumentSearch"/>
+                                                   <ToolbarSeparator/>
+                                                    <Button
+                                                        id="uploadButton"
+                                                        text="Upload"
+                                                        icon="sap-icon://upload"
+                                                        type="Transparent"
+                                                        tooltip="Add supporting document"
+                                                        press=".onUploadPress"/>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+
+                                            <columns>
+                                                <Column width="3.5rem"><Text text="#"/></Column>
+                                                <Column><Text text="Document Type"/></Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Attachment"/></Column>
+                                                <Column width="6rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Type"/></Column>
+                                                <Column width="7rem"><Text text="Size"/></Column>
+                                                <Column width="12rem" minScreenWidth="Desktop" demandPopin="true"><Text text="Uploaded On"/></Column>
+                                                <Column width="3rem" hAlign="End"/>
+                                            </columns>
+
+                                            <items>
+                                                <ColumnListItem vAlign="Middle">
+                                                    <cells>
+                                                        <Text text="{case>serial}"/>
+                                                        <Text text="{case>docName}" wrapping="true"/>
+                                                        <HBox alignItems="Center">
+                                                            <Avatar
+                                                                src="{case>thumbnail}"
+                                                                displaySize="M"
+                                                                displayShape="Square"
+                                                                backgroundColor="Placeholder"
+                                                                imageFitType="Cover"
+                                                                tooltip="Download"
+                                                                press=".onDocumentDownload"
+                                                                class="sapUiTinyMarginEnd"/>
+                                                            <Link text="{case>originalName}" tooltip="Download" wrapping="true" press=".onDocumentDownload"/>
+                                                        </HBox>
+                                                        <Text text="{case>extension}"/>
+                                                        <Text text="{case>sizeText}"/>
+                                                        <Text text="{path:'case>uploadedOn', type:'sap.ui.model.type.DateTime',
+                                                                    formatOptions:{style:'medium'}}"/>
+                                                        <Button
+                                                            icon="sap-icon://decline"
+                                                            type="Transparent"
+                                                            tooltip="Remove file"
+                                                            press=".onDocumentRemove"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <!-- <Text
+                                            text="Allowed: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, TXT. Max 1 MB per file, up to 5 files."
+                                            class="sapUiTinyMarginTop"/> -->
+                                        <Text
+                                            text="Allowed: documents (PDF, Word, Excel, PowerPoint, CSV, TXT), images, emails (EML, MSG), videos (MP4, MOV, AVI, WMV, MKV, WEBM) and audio (MP3, WAV, M4A). Max 10 MB per file, up to 5 files."
+                                            wrapping="true"
+                                            class="sapUiTinyMarginTop"/>
+                                    </VBox>
+                                 </VBox>
                             </content>
 
                         </Panel>
@@ -589,7 +668,6 @@
                 <!-- ================================= -->
                 <footer>
                     <OverflowToolbar>
-
                         <ToolbarSpacer/>
 
                         <Button
@@ -599,16 +677,16 @@
                             press=".onCancel"/>
 
                         <Button
-                            id="previewButton"
-                            text="Preview"
-                            icon="sap-icon://show"
+                            id="submitButton"
+                            text="Submit"
                             type="Emphasized"
-                            press=".onPreview"
+                            press=".onSubmit"
                             class="sapUiTinyMarginBegin"/>
-
                     </OverflowToolbar>
                 </footer>
 
     </Page>
 
 </mvc:View>
+
+
