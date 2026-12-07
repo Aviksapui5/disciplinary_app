@@ -62,6 +62,34 @@ class DisciplinaryAPIService extends cds.ApplicationService {
 
         // });
 
+        
+        const { Cases } = this.entities;
+
+        // Generate Case ID before inserting a new Case
+        this.before('CREATE', Cases, async (req) => {
+
+            const db = cds.db;
+            let nextNumber;
+
+            if (db.kind === 'sqlite') {
+                // Local dev: SQLite has no sequences, so use max + 1
+                const rows = await db.run(
+                    `SELECT MAX(CAST(SUBSTR(caseID, 5) AS INTEGER)) AS MAXV FROM dma_db_Cases`
+                );
+                nextNumber = (rows[0]?.MAXV || 0) + 1;
+            } else {
+                // HANA: use the sequence
+                const rows = await db.run(
+                    `SELECT "DMA_DB_CASE_ID_SEQ".NEXTVAL AS NEXTV FROM DUMMY`
+                );
+                nextNumber = Number(rows[0].NEXTV);
+            }
+
+            req.data.caseID = `CASE${String(nextNumber).padStart(3, '0')}`; // CASE001
+
+            console.log(`[Disciplinary] Generated Case ID: ${req.data.caseID}`);
+        });
+
         return super.init();
     }
 }

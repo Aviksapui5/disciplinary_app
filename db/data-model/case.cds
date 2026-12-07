@@ -1,10 +1,11 @@
 namespace dma.db;
 
-using {cuid, managed} from '@sap/cds/common';
+using {managed} from '@sap/cds/common';
 using {dma.db as employeeTables} from './employee';
+using {dma.db as attachmentTables} from './attachment';
 
-entity Cases : cuid, managed {
-    key caseID          : String(36) not null @assert.unique;
+entity Cases : managed {
+    key caseID          : String(36);
         caseNumber      : String(30) not null;
         employeeID      : String(50) not null;
         incidentDate    : Date;
@@ -20,6 +21,8 @@ entity Cases : cuid, managed {
         duplicateInd    : Boolean;
         closedDate      : Date;
         closedBy        : String(50);
+        attachments     : Composition of many attachmentTables.Attachments
+                              on attachments.caseID = $self.caseID;
         employeeDetail  : Composition of one employeeTables.EmployeeDetails
                               on employeeDetail.caseID = $self.caseID;
 }

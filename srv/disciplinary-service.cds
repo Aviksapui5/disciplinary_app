@@ -139,6 +139,14 @@ service DisciplinaryAPIService {
 
     entity Configurations     as projection on mst.Configurations;
 }
+
+
+annotate DisciplinaryAPIService.Cases with {
+    caseID @Core.Computed;
+};
+
+
+
 // @path: '/disciplinary'
 // service DisciplinaryService {
 
