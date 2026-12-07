@@ -2,6 +2,7 @@ namespace dma.db;
 
 using {managed} from '@sap/cds/common';
 using {dma.db as employeeTables} from './employee';
+using {dma.db as attachmentTables} from './attachment';
 
 entity Cases : managed {
     key caseID          : String(36);
@@ -20,6 +21,8 @@ entity Cases : managed {
         duplicateInd    : Boolean;
         closedDate      : Date;
         closedBy        : String(50);
+        attachments     : Composition of many attachmentTables.Attachments
+                              on attachments.caseID = $self.caseID;
         employeeDetail  : Composition of one employeeTables.EmployeeDetails
                               on employeeDetail.caseID = $self.caseID;
 }
